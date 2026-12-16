@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Calculator | Tip Splitter{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="text-center mb-4">
+            <h1 class="display-5 fw-bold">Restaurant Tip Calculator</h1>
+            <p class="lead text-muted">Calculate the tip and split the bill among up to four people.</p>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('index') }}">
+                    <div class="mb-3">
+                        <label for="bill_amount" class="form-label">Bill amount ($)</label>
+                        <input type="number" class="form-control" id="bill_amount" name="bill_amount"
+                               min="0.01" step="0.01" placeholder="100.00" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tip_percent" class="form-label">Tip percentage (%)</label>
+                        <select class="form-select" id="tip_percent" name="tip_percent">
+                            <option value="15">15%</option>
+                            <option value="18" selected>18%</option>
+                            <option value="20">20%</option>
+                            <option value="25">25%</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="people" class="form-label">Number of people</label>
+                        <select class="form-select" id="people" name="people">
+                            <option value="1">1 person</option>
+                            <option value="2" selected>2 people</option>
+                            <option value="3">3 people</option>
+                            <option value="4">4 people</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Calculate</button>
+                </form>
+            </div>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger mt-4" role="alert">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+        <div class="card border-success shadow-sm mt-4">
+            <div class="card-header bg-success text-white"><h2 class="h5 mb-0">Your Result</h2></div>
+            <div class="card-body">
+                <p class="mb-2">Tip ({{ result.tip_percent|round(2) }}%): <strong>${{ "%.2f"|format(result.tip_amount) }}</strong></p>
+                <p class="mb-2">Total bill: <strong>${{ "%.2f"|format(result.total_amount) }}</strong></p>
+                <p class="fs-4 mb-0">Each person pays: <strong>${{ "%.2f"|format(result.per_person) }}</strong></p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

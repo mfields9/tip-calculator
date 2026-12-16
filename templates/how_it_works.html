@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}How It Works | Tip Splitter{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4">How It Works</h1>
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <p>The calculator uses three simple steps:</p>
+                <ol class="mb-0">
+                    <li class="mb-2">Multiply the bill by the tip percentage to find the tip.</li>
+                    <li class="mb-2">Add the tip to the original bill to find the total.</li>
+                    <li>Divide the total by the number of people.</li>
+                </ol>
+                <p class="mt-4 mb-0 text-muted">For example, a $100 bill with an 18% tip split between two people costs $59 per person.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
